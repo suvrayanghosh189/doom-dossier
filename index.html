@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DOOM DOSSIER // CLASSIFIED ARCHIVE — LATVERIA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Cinzel Decorative, JetBrains Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050706',
+            fortress: '#080D0B',
+            emeraldGlow: '#00FF88',
+            emeraldMid: '#0FA968',
+            emeraldDeep: '#0B3B24',
+            silverBright: '#DCE5E4',
+            silverMid: '#9AA8A6',
+            silverDark: '#475452',
+            crimsonAlert: '#FF2A4B',
+            crimsonDeep: '#5E0F1D'
+          },
+          fontFamily: {
+            serifImperial: ['Cinzel', 'serif'],
+            serifOrnamental: ['Cinzel Decorative', 'Cinzel', 'serif'],
+            monoTech: ['JetBrains Mono', 'monospace'],
+            sansClean: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --emerald-glow: #00ff88;
+      --emerald-deep: #0b3b24;
+      --obsidian: #050706;
+      --silver: #c8d2d1;
+      --crimson: #ff2a4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: #0b3b24 #050706;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050706;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0b3b24;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00ff88;
+    }
+
+    body {
+      background-color: #050706;
+      color: #c8d2d1;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Volumetric Smoke / Fog Drift */
+    @keyframes fogDriftOne {
+      0% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.24; }
+      50% { transform: translate3d(4%, -2%, 0) scale(1.07); opacity: 0.36; }
+      100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.24; }
+    }
+    @keyframes fogDriftTwo {
+      0% { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 0.16; }
+      50% { transform: translate3d(-3%, -1%, 0) scale(1); opacity: 0.28; }
+      100% { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 0.16; }
+    }
+    .volumetric-fog-1 {
+      background: radial-gradient(ellipse 68% 48% at 72% 52%, rgba(0, 255, 136, 0.14), rgba(11, 59, 36, 0.12) 45%, transparent 76%);
+      animation: fogDriftOne 17s ease-in-out infinite;
+    }
+    .volumetric-fog-2 {
+      background: radial-gradient(ellipse 58% 52% at 25% 78%, rgba(15, 169, 104, 0.09), rgba(5, 7, 6, 0) 72%);
+      animation: fogDriftTwo 22s ease-in-out infinite;
+    }
+
+    /* Glassmorphic Obsidian Card with Mouse-Tracking Radial Emerald Spotlight Border */
+    .dossier-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(9, 15, 12, 0.82) 0%, rgba(5, 7, 6, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 136, 0.18);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(200, 210, 209, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .dossier-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 255, 136, 0.85),
+        rgba(15, 169, 104, 0.22) 42%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .dossier-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 255, 136, 0.08),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .dossier-card:hover::before,
+    .dossier-card:hover::after {
+      opacity: 1;
+    }
+
+    .dossier-card:hover {
+      box-shadow: 0 28px 72px -12px rgba(0, 255, 136, 0.14), inset 0 1px 0 0 rgba(0, 255, 136, 0.22);
+    }
+
+    /* Brushed Metallic Silver Chrome Text */
+    .silver-chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #dce5e4 35%, #8a9997 72%, #c8d2d1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.95));
+    }
+
+    .emerald-text-glow {
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.6), 0 0 46px rgba(15, 169, 104, 0.3);
+    }
+
+    /* Primary Glowing Outlined CTA Button */
+    .doom-cta-btn {
+      position: relative;
+      background: linear-gradient(90deg, rgba(11, 59, 36, 0.45) 0%, rgba(0, 255, 136, 0.14) 50%, rgba(11, 59, 36, 0.45) 100%);
+      border: 1px solid rgba(0, 255, 136, 0.72);
+      box-shadow: 0 0 28px rgba(0, 255, 136, 0.24), inset 0 0 18px rgba(0, 255, 136, 0.15);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .doom-cta-btn:hover {
+      border-color: #00ff88;
+      background: linear-gradient(90deg, rgba(11, 59, 36, 0.72) 0%, rgba(0, 255, 136, 0.28) 50%, rgba(11, 59, 36, 0.72) 100%);
+      box-shadow: 0 0 46px rgba(0, 255, 136, 0.52), inset 0 0 26px rgba(0, 255, 136, 0.3);
+      transform: translateY(-2px);
+    }
+    .doom-cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Navigation Link Underline Glow */
+    .nav-item {
+      position: relative;
+    }
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #00ff88, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 10px #00ff88;
+    }
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Monitor Scanlines */
+    .scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 255, 136, 0.025) 3px,
+        rgba(0, 255, 136, 0.025) 4px
+      );
+    }
+
+    /* Monarch Levitation */
+    @keyframes monarchHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .monarch-figure {
+      animation: monarchHover 7.5s ease-in-out infinite;
+    }
+
+    @keyframes crimsonPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px #ff2a4b; }
+      50% { opacity: 0.32; box-shadow: 0 0 2px #ff2a4b; }
+    }
+    .crimson-pulse {
+      animation: crimsonPulse 1.9s infinite;
+    }
+
+    @keyframes emeraldPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 10px #00ff88; }
+      50% { opacity: 0.4; box-shadow: 0 0 2px #00ff88; }
+    }
+    .emerald-pulse {
+      animation: emeraldPulse 2.4s infinite;
+    }
+
+    /* Scroll Reveal */
+    .dossier-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dossier-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-silverBright antialiased selection:bg-emeraldGlow/20 selection:text-emeraldGlow">
+
+  <!-- Film Grain & Volumetric Mist -->
+  <div class="film-grain"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="volumetric-fog-1 absolute inset-0"></div>
+    <div class="volumetric-fog-2 absolute inset-0"></div>
+  </div>
+
+  <!-- Full-Screen Arcane Shockwave Burst Canvas -->
+  <canvas id="burstCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/75 backdrop-blur-xl" style="border-bottom: 1px solid rgba(0, 255, 136, 0.2);">
+    <div class="max-w-[1540px] mx-auto px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Left Latverian Crest Emblem -->
+      <a href="#hero" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-xl border border-emeraldGlow/50 bg-emeraldDeep/40 flex items-center justify-center shadow-[0_0_18px_rgba(0,255,136,0.22)] group-hover:border-emeraldGlow transition">
+          <svg class="w-6 h-6 text-emeraldGlow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M16 2L28 8V17C28 24 22.8 28.8 16 30C9.2 28.8 4 24 4 17V8L16 2Z" />
+            <polygon points="16,7 23,11 23,19 16,23 9,19 9,11" stroke-opacity="0.75" />
+            <path d="M12 13L16 10L20 13M16 10V21" stroke-width="1.4" />
+            <circle cx="16" cy="15.5" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serifImperial text-sm sm:text-base tracking-[0.22em] font-bold text-silverBright group-hover:text-emeraldGlow transition">LATVERIA // VAULT</span>
+          <span class="font-monoTech text-[10px] tracking-[0.18em] text-silverMid/75 hidden sm:inline">SOVEREIGN INTELLIGENCE SYSTEM</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav aria-label="Primary Dossier Navigation" class="hidden lg:flex items-center gap-7 xl:gap-9 font-monoTech text-xs tracking-[0.2em] text-silverMid">
+        <a href="#subject" class="nav-item hover:text-emeraldGlow transition py-1">THE SUBJECT</a>
+        <span class="text-emeraldGlow/25 select-none">|</span>
+        <a href="#latveria" class="nav-item hover:text-emeraldGlow transition py-1">LATVERIA</a>
+        <span class="text-emeraldGlow/25 select-none">|</span>
+        <a href="#arsenal" class="nav-item hover:text-emeraldGlow transition py-1">THE ARSENAL</a>
+        <span class="text-emeraldGlow/25 select-none">|</span>
+        <a href="#multiverse" class="nav-item hover:text-emeraldGlow transition py-1">MULTIVERSE</a>
+        <span class="text-emeraldGlow/25 select-none">|</span>
+        <a href="#doomsday" class="nav-item hover:text-crimsonAlert transition py-1">DOOMSDAY</a>
+      </nav>
+
+      <!-- Right System Status Badge -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emeraldGlow/30 bg-fortress/90 font-monoTech text-[11px] tracking-[0.15em]">
+          <span class="w-2 h-2 rounded-full bg-crimsonAlert crimson-pulse"></span>
+          <span class="text-silverMid">CLEARANCE: <span class="text-crimsonAlert font-semibold">OMEGA-9</span> <span class="text-emeraldGlow/40">//</span> <span class="text-emeraldGlow">CASTLE DOOM</span></span>
+        </div>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-emeraldGlow/30 bg-fortress text-emeraldGlow hover:border-emeraldGlow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-emeraldGlow/20 bg-obsidian/95 backdrop-blur-xl px-6 py-4 space-y-3 font-monoTech text-xs tracking-[0.2em]">
+      <a href="#subject" class="block py-2 text-silverBright hover:text-emeraldGlow">01 // THE SUBJECT</a>
+      <a href="#latveria" class="block py-2 text-silverBright hover:text-emeraldGlow">02 // LATVERIA</a>
+      <a href="#arsenal" class="block py-2 text-silverBright hover:text-emeraldGlow">03 // THE ARSENAL</a>
+      <a href="#multiverse" class="block py-2 text-silverBright hover:text-emeraldGlow">04 // MULTIVERSE</a>
+      <a href="#doomsday" class="block py-2 text-crimsonAlert hover:text-red-400">05 // DOOMSDAY</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION: 16:10 WIDESCREEN FORTRESS STAGE (45% LEFT / 55% RIGHT)  -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen w-full pt-20 flex items-center overflow-hidden border-b border-emeraldGlow/20 cursor-crosshair">
+    <!-- Neo-Gothic Stone Arches & Fortress Architecture Backdrop -->
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(11,59,36,0.34)_0%,rgba(5,7,6,0.92)_58%,#050706_100%)]"></div>
+
+      <svg class="w-full h-full opacity-40" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="fortressPillar" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#050706" />
+            <stop offset="50%" stop-color="#0e1914" />
+            <stop offset="100%" stop-color="#050706" />
+          </linearGradient>
+          <linearGradient id="emeraldArchRim" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#00FF88" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#00FF88" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="archVaultFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#00FF88" stop-opacity="0.16" />
+            <stop offset="48%" stop-color="#0B3B24" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#050706" stop-opacity="0.96" />
+          </linearGradient>
+        </defs>
+
+        <!-- Pointed Neo-Gothic Cathedral Vaults -->
+        <g stroke="url(#emeraldArchRim)" stroke-width="1.3" fill="url(#archVaultFill)">
+          <path d="M 160 1000 L 160 270 Q 160 115 295 60 Q 430 115 430 270 L 430 1000 Z" />
+          <path d="M 520 1000 L 520 225 Q 520 75 655 20 Q 790 75 790 225 L 790 1000 Z" />
+          <path d="M 880 1000 L 880 190 Q 880 40 1030 -10 Q 1180 40 1180 190 L 1180 1000 Z" />
+          <path d="M 1220 1000 L 1220 230 Q 1220 80 1355 25 Q 1490 80 1490 230 L 1490 1000 Z" />
+        </g>
+
+        <!-- Stone Buttress Pillars with Emerald Rim Lighting -->
+        <rect x="65" y="0" width="90" height="1000" fill="url(#fortressPillar)" />
+        <line x1="155" y1="0" x2="155" y2="1000" stroke="#00FF88" stroke-opacity="0.2" stroke-width="1.5" />
+
+        <rect x="445" y="0" width="75" height="1000" fill="url(#fortressPillar)" />
+        <line x1="520" y1="0" x2="520" y2="1000" stroke="#00FF88" stroke-opacity="0.28" stroke-width="1.5" />
+
+        <rect x="1485" y="0" width="115" height="1000" fill="url(#fortressPillar)" />
+        <line x1="1485" y1="0" x2="1485" y2="1000" stroke="#00FF88" stroke-opacity="0.4" stroke-width="2" />
+
+        <!-- Subtle Holographic Telemetry Grid -->
+        <g stroke="#00FF88" stroke-opacity="0.06" stroke-width="1">
+          <line x1="0" y1="220" x2="1600" y2="220" />
+          <line x1="0" y1="500" x2="1600" y2="500" />
+          <line x1="0" y1="780" x2="1600" y2="780" />
+          <line x1="360" y1="0" x2="360" y2="1000" />
+          <line x1="1160" y1="0" x2="1160" y2="1000" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 60FPS HIGH-DPI HTML5 CANVAS FOR ARCANE SPELL MANDALA, RUNES, LIGHTNING & PARTICLES -->
+    <canvas id="arcaneHeroCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+    <!-- 16:10 SPLIT CONTENT CONTAINER (45% LEFT / 55% RIGHT) -->
+    <div class="relative z-20 max-w-[1540px] mx-auto w-full px-6 sm:px-12 py-12 lg:py-0 flex flex-col lg:flex-row items-center min-h-[calc(100vh-5rem)] pointer-events-none">
+
+      <!-- LEFT COLUMN (45% WIDTH ON DESKTOP) -->
+      <div class="w-full lg:w-[45%] space-y-6 xl:space-y-7 z-20 pointer-events-auto">
+        <!-- Classified Eyebrow with Pulsing Crimson & Emerald Indicators -->
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-emeraldGlow/35 bg-fortress/90 backdrop-blur-md shadow-[0_0_20px_rgba(0,255,136,0.12)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-crimsonAlert crimson-pulse"></span>
+          <span class="font-monoTech text-xs tracking-[0.26em] text-silverBright uppercase">
+            CLASSIFIED ARCHIVE <span class="text-emeraldGlow">//</span> LATVERIA
+          </span>
+          <span class="w-2 h-2 rounded-full bg-emeraldGlow emerald-pulse"></span>
+        </div>
+
+        <!-- Monumental Metallic Silver & Emerald-Lit Serif Headline -->
+        <div class="space-y-2.5">
+          <div class="font-monoTech text-[11px] tracking-[0.34em] text-emeraldMid uppercase">
+            ROYAL INTELLIGENCE VAULT • FILE 00-VVD
+          </div>
+          <h1 class="font-serifOrnamental text-5xl sm:text-6xl xl:text-[5rem] font-black leading-[0.98] tracking-[0.05em] silver-chrome-text">
+            THE DOOM<br />
+            <span class="text-emeraldGlow emerald-text-glow" style="-webkit-text-fill-color: #00FF88;">DOSSIER</span>
+          </h1>
+        </div>
+
+        <!-- Tagline -->
+        <p class="font-serifImperial text-lg sm:text-xl xl:text-2xl tracking-[0.25em] text-silverBright font-bold">
+          THE WORLD WILL KNOW DOOM.
+        </p>
+
+        <!-- Brief Classified Intelligence Summary Block in Thin-Bordered Translucent Glass Frame -->
+        <div class="dossier-card rounded-xl p-5 border border-emeraldGlow/25 bg-fortress/70 backdrop-blur-md space-y-2.5 max-w-xl">
+          <div class="flex items-center justify-between font-monoTech text-[10px] tracking-[0.2em] text-emeraldGlow">
+            <span>INTEL BRIEF // SOVEREIGN THREAT ASSESSMENT</span>
+            <span class="text-crimsonAlert">EYES ONLY</span>
+          </div>
+          <p class="font-sansClean text-sm text-silverBright/90 leading-relaxed">
+            Encrypted tactical archive cataloging <span class="text-emeraldGlow font-medium">Victor Von Doom</span>—Supreme Monarch of Latveria, unrivaled polymath architect, and master of forbidden Eldritch technomancy. All schematics herein are protected by astral counter-wards.
+          </p>
+        </div>
+
+        <!-- Primary & Secondary Action Buttons -->
+        <div class="pt-1 flex flex-wrap items-center gap-4">
+          <button id="enterDossierBtn" class="doom-cta-btn px-7 sm:px-8 py-4 rounded-xl font-monoTech text-xs sm:text-sm font-semibold tracking-[0.22em] text-emeraldGlow uppercase flex items-center gap-3.5 cursor-pointer group">
+            <span class="w-2.5 h-2.5 rotate-45 bg-emeraldGlow group-hover:scale-125 transition-transform shadow-[0_0_12px_#00FF88]"></span>
+            <span>ENTER THE DOSSIER</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button id="castSpellBtn" class="px-5 py-4 rounded-xl border border-silverMid/30 bg-fortress/80 hover:border-emeraldGlow/70 hover:text-emeraldGlow font-monoTech text-xs tracking-[0.18em] text-silverBright transition cursor-pointer">
+            CHANNEL ARCANE SURGE
+          </button>
+        </div>
+
+        <!-- Live Telemetry Strip -->
+        <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg border-t border-emeraldGlow/20 font-monoTech">
+          <div>
+            <div class="text-[10px] tracking-[0.18em] text-silverMid/75">MYSTIC OUTPUT</div>
+            <div id="heroArcaneReadout" class="text-sm sm:text-base font-semibold text-emeraldGlow mt-0.5">11.42 TW/s</div>
+          </div>
+          <div>
+            <div class="text-[10px] tracking-[0.18em] text-silverMid/75">ALLOY MATRIX</div>
+            <div class="text-sm sm:text-base font-semibold text-silverBright mt-0.5">TI-URU MK.IV</div>
+          </div>
+          <div>
+            <div class="text-[10px] tracking-[0.18em] text-silverMid/75">ALERT STATUS</div>
+            <div class="text-sm sm:text-base font-semibold text-crimsonAlert mt-0.5">OMEGA-9</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (55% WIDTH ON DESKTOP): IMPOSING MASKED MONARCH ARTWORK -->
+      <div class="w-full lg:w-[55%] relative flex items-center justify-center lg:justify-end mt-10 lg:mt-0 select-none pointer-events-none">
+        <!-- Floating Holographic Telemetry Badges -->
+        <div class="hidden sm:flex flex-col items-end absolute top-4 right-2 z-30 font-monoTech text-[10px] tracking-[0.18em] text-emeraldGlow bg-obsidian/85 border border-emeraldGlow/45 px-3.5 py-2 rounded-lg backdrop-blur-md shadow-[0_0_20px_rgba(0,255,136,0.18)]">
+          <span>MANDALA // 7-RING TECHNOMANCY</span>
+          <span class="text-silverMid">45.8150° N, 21.2272° E • DOOMSTADT</span>
+        </div>
+
+        <button id="spellMatrixHudBtn" type="button" class="pointer-events-auto flex items-center gap-2.5 absolute bottom-6 right-2 sm:right-4 z-30 font-monoTech text-[10px] sm:text-[11px] tracking-[0.18em] text-emeraldGlow bg-obsidian/90 hover:bg-emeraldDeep/70 border border-emeraldGlow/55 hover:border-emeraldGlow px-4 py-2.5 rounded-full backdrop-blur-md shadow-[0_0_24px_rgba(0,255,136,0.28)] transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-emeraldGlow emerald-pulse"></span>
+          <span>SPELL MATRIX: ACTIVE // CLICK CIRCLE TO SURGE</span>
+        </button>
+
+        <!-- Layered High-Detail SVG Artwork of the Masked Monarch -->
+        <div id="monarchParallaxWrap" class="monarch-figure relative w-full max-w-[590px] xl:max-w-[660px] aspect-[5/6] flex items-center justify-center pointer-events-none">
+          <svg id="doomMonarchSvg" viewBox="0 0 620 740" class="w-full h-full drop-shadow-[0_0_32px_rgba(0,255,136,0.28)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Deep Emerald Velvet & Armored Hood Gradients -->
+              <linearGradient id="hoodVelvetOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#03140c" />
+                <stop offset="45%" stop-color="#0b3b24" />
+                <stop offset="82%" stop-color="#12633d" />
+                <stop offset="100%" stop-color="#00ff88" stop-opacity="0.82" />
+              </linearGradient>
+              <linearGradient id="hoodCavityShadow" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#010202" />
+                <stop offset="72%" stop-color="#040a07" />
+                <stop offset="100%" stop-color="#0b3b24" />
+              </linearGradient>
+              <linearGradient id="gothicCloakDrape" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#147548" />
+                <stop offset="45%" stop-color="#072919" />
+                <stop offset="100%" stop-color="#030504" />
+              </linearGradient>
+
+              <!-- Brushed Titanium-Silver Armor Gradients -->
+              <linearGradient id="titaniumShadow" x1="0%" y1="0%" x2="100%" y2="15%">
+                <stop offset="0%" stop-color="#232a29" />
+                <stop offset="55%" stop-color="#616e6c" />
+                <stop offset="100%" stop-color="#aebbb9" />
+              </linearGradient>
+              <linearGradient id="titaniumLit" x1="0%" y1="0%" x2="100%" y2="10%">
+                <stop offset="0%" stop-color="#c8d2d1" />
+                <stop offset="52%" stop-color="#f2f7f6" />
+                <stop offset="86%" stop-color="#7f8f8d" />
+                <stop offset="100%" stop-color="#00ff88" />
+              </linearGradient>
+              <linearGradient id="sovereignGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7d57e" />
+                <stop offset="50%" stop-color="#9c7322" />
+                <stop offset="100%" stop-color="#382808" />
+              </linearGradient>
+              <radialGradient id="emeraldEyeSlit" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="40%" stop-color="#00ff88" />
+                <stop offset="100%" stop-color="#00ff88" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="palmArcaneCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="22%" stop-color="#00ff88" />
+                <stop offset="65%" stop-color="#0fa968" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#00ff88" stop-opacity="0" />
+              </radialGradient>
+              <filter id="emeraldBloom" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Broad Gothic Cloak Silhouette Emerging from Shadows -->
+            <path d="M 80 740 C 92 530, 125 365, 198 275 L 448 270 C 520 360, 560 530, 580 740 Z" fill="url(#gothicCloakDrape)" />
+            <!-- Cloak Velvet Drape Folds -->
+            <path d="M 145 740 C 155 550, 178 405, 220 302 L 256 322 C 230 448, 214 590, 208 740 Z" fill="#030806" opacity="0.88" />
+            <path d="M 495 740 C 480 550, 458 405, 426 296 L 394 322 C 416 452, 432 590, 438 740 Z" fill="#051c12" opacity="0.92" />
+            <!-- Intense Emerald Rim-Light on Right Cloak Silhouette -->
+            <path d="M 448 270 C 520 360, 560 530, 580 740" fill="none" stroke="#00ff88" stroke-width="2.6" stroke-opacity="0.72" filter="url(#emeraldBloom)" />
+
+            <!-- Layered Titanium Pauldrons (Shoulder Armor) -->
+            <g>
+              <path d="M 132 340 Q 175 272 248 282 L 238 368 Q 165 375 122 412 Z" fill="url(#titaniumShadow)" stroke="#18201f" stroke-width="1.5" />
+              <path d="M 118 412 Q 175 380 235 380 L 228 442 Q 160 448 112 480 Z" fill="#1e2625" stroke="#0b100f" stroke-width="1.5" />
+
+              <path d="M 498 335 Q 455 268 382 280 L 392 368 Q 465 375 508 412 Z" fill="url(#titaniumLit)" stroke="#00ff88" stroke-opacity="0.5" stroke-width="1.5" />
+              <path d="M 512 412 Q 455 380 395 380 L 402 442 Q 470 448 518 480 Z" fill="url(#titaniumLit)" opacity="0.88" />
+            </g>
+
+            <!-- Armored Cuirass / Chestplate -->
+            <path d="M 228 324 L 402 324 L 424 570 L 315 635 L 206 570 Z" fill="#161e1d" stroke="#394745" stroke-width="1.5" />
+            <path d="M 235 340 L 313 360 L 313 452 L 224 432 Z" fill="url(#titaniumShadow)" />
+            <path d="M 395 340 L 317 360 L 317 452 L 406 432 Z" fill="url(#titaniumLit)" />
+            <!-- Articulated Abdominal Plates -->
+            <path d="M 238 460 L 315 476 L 392 460 L 385 502 L 315 518 L 245 502 Z" fill="#273230" stroke="#00ff88" stroke-opacity="0.22" />
+            <path d="M 248 512 L 315 528 L 382 512 L 376 554 L 315 570 L 254 554 Z" fill="#1d2624" />
+
+            <!-- High-Collared Gothic Cloak Clasps & Sovereign Chain -->
+            <circle cx="244" cy="318" r="17" fill="url(#sovereignGold)" stroke="#00ff88" stroke-opacity="0.45" stroke-width="1.5" />
+            <circle cx="244" cy="318" r="8" fill="#0b3b24" />
+            <circle cx="386" cy="318" r="17" fill="url(#sovereignGold)" stroke="#00ff88" stroke-opacity="0.7" stroke-width="1.5" />
+            <circle cx="386" cy="318" r="8" fill="#00ff88" opacity="0.75" />
+            <path d="M 261 320 Q 315 352 369 320" fill="none" stroke="url(#sovereignGold)" stroke-width="4.2" stroke-dasharray="6 3" />
+
+            <!-- Deep Emerald Velvet & Armored Royal Hood -->
+            <path d="M 315 66 C 226 66, 178 145, 175 248 C 173 300, 196 330, 230 336 L 400 336 C 434 330, 457 300, 455 248 C 452 145, 404 66, 315 66 Z" fill="url(#hoodVelvetOuter)" />
+            <!-- Hood Inner Shadow Recess -->
+            <path d="M 315 90 C 248 90, 210 156, 208 242 C 207 286, 230 314, 315 318 C 400 314, 423 286, 422 242 C 420 156, 382 90, 315 90 Z" fill="url(#hoodCavityShadow)" />
+            <!-- Emerald Rim-Light Along Hood Edge -->
+            <path d="M 315 66 C 404 66, 452 145, 455 248" fill="none" stroke="#00ff88" stroke-width="2.2" stroke-opacity="0.85" filter="url(#emeraldBloom)" />
+
+            <!-- ICONIC BRUSHED TITANIUM-SILVER FACEPLATE -->
+            <g transform="translate(5, 10)">
+              <!-- Left Shadowed Titanium Half -->
+              <path d="M 310 112 L 246 136 L 236 208 L 252 272 L 288 300 L 310 302 Z" fill="url(#titaniumShadow)" stroke="#111716" stroke-width="1.2" />
+              <!-- Right Emerald-Illuminated Titanium Half -->
+              <path d="M 310 112 L 374 136 L 384 208 L 368 272 L 332 300 L 310 302 Z" fill="url(#titaniumLit)" stroke="#00ff88" stroke-opacity="0.5" stroke-width="1.2" />
+
+              <!-- Menacing Armored Brow Plate -->
+              <path d="M 242 168 L 298 186 L 310 180 L 322 186 L 378 168 L 374 153 L 310 170 L 246 153 Z" fill="#18201f" />
+
+              <!-- Glowing Emerald Eye Slits -->
+              <polygon points="255,180 295,190 288,199 257,192" fill="#020504" />
+              <polygon points="365,180 325,190 332,199 363,192" fill="#020504" />
+              <ellipse cx="275" cy="190" rx="14" ry="5" fill="url(#emeraldEyeSlit)" filter="url(#emeraldBloom)" />
+              <ellipse cx="345" cy="190" rx="14" ry="5" fill="url(#emeraldEyeSlit)" filter="url(#emeraldBloom)" />
+
+              <!-- Sculpted Cheek Facets -->
+              <path d="M 240 205 L 288 217 L 274 256 L 246 240 Z" fill="#424f4d" opacity="0.55" />
+              <path d="M 380 205 L 332 217 L 346 256 L 374 240 Z" fill="#ffffff" opacity="0.34" />
+
+              <!-- Nasal Bridge & Grim Respirator Grille -->
+              <polygon points="310,180 300,229 310,234 320,229" fill="#899997" />
+              <path d="M 275 252 L 310 245 L 345 252 L 339 276 L 310 272 L 281 276 Z" fill="#121817" stroke="#586664" stroke-width="1" />
+              <g stroke="#00ff88" stroke-opacity="0.6" stroke-width="1.6">
+                <line x1="287" y1="252" x2="287" y2="273" />
+                <line x1="298" y1="249" x2="298" y2="271" />
+                <line x1="310" y1="248" x2="310" y2="270" />
+                <line x1="322" y1="249" x2="322" y2="271" />
+                <line x1="333" y1="252" x2="333" y2="273" />
+              </g>
+
+              <!-- Steel Perimeter Rivets -->
+              <g fill="#dce5e4">
+                <circle cx="261" cy="140" r="2.2" />
+                <circle cx="359" cy="140" r="2.2" />
+                <circle cx="250" cy="215" r="2.2" />
+                <circle cx="370" cy="215" r="2.2" />
+                <circle cx="271" cy="280" r="2.2" />
+                <circle cx="349" cy="280" r="2.2" />
+              </g>
+            </g>
+
+            <!-- OUTSTRETCHED ARMORED GAUNTLET CHANNELING EMERALD SORCERY -->
+            <g id="gauntletGroup">
+              <path d="M 436 575 L 470 455 L 515 468 L 498 600 Z" fill="url(#titaniumLit)" stroke="#00ff88" stroke-opacity="0.65" stroke-width="1.5" />
+              <path d="M 478 485 L 491 516 L 474 542 L 488 568" fill="none" stroke="#00ff88" stroke-width="2.1" filter="url(#emeraldBloom)" />
+
+              <!-- Articulated Gauntlet Fingers -->
+              <path d="M 468 455 L 453 414 L 464 407 L 478 448 Z" fill="url(#titaniumLit)" />
+              <path d="M 480 452 L 476 396 L 488 394 L 492 450 Z" fill="url(#titaniumLit)" />
+              <path d="M 494 454 L 499 400 L 511 403 L 505 458 Z" fill="url(#titaniumLit)" />
+              <path d="M 506 460 L 520 416 L 530 422 L 515 466 Z" fill="url(#titaniumLit)" />
+              <path d="M 466 472 L 439 448 L 446 438 L 472 460 Z" fill="url(#titaniumLit)" />
+
+              <!-- Luminous Emerald Arcane Singularity Above Palm -->
+              <circle cx="489" cy="375" r="58" fill="url(#palmArcaneCore)" />
+              <circle cx="489" cy="375" r="15" fill="#ffffff" filter="url(#emeraldBloom)" />
+              <circle cx="489" cy="375" r="28" fill="none" stroke="#00ff88" stroke-width="1.8" stroke-dasharray="6 4" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 opacity-80 pointer-events-none">
+      <span class="font-monoTech text-[10px] tracking-[0.28em] text-silverMid">DESCEND INTO ARCHIVE</span>
+      <div class="w-px h-7 bg-gradient-to-b from-emeraldGlow to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CLASSIFIED ARCHIVE SECTIONS                                      -->
+  <!-- ===================================================================== -->
+  <main id="archiveMain" class="relative z-20 max-w-[1540px] mx-auto px-5 sm:px-10 py-24 space-y-28">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01: THE SUBJECT (PROFILE, METRICS & HOLOGRAPHIC MASK)       -->
+    <!-- =================================================================== -->
+    <section id="subject" class="dossier-reveal scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emeraldGlow/20 pb-5">
+        <div>
+          <div class="flex items-center gap-2.5 font-monoTech text-xs tracking-[0.24em] text-emeraldGlow">
+            <span>01 // SUBJECT INTELLIGENCE</span>
+            <span class="text-silverMid/40">•</span>
+            <span class="text-crimsonAlert">CLASSIFICATION: OMEGA-SOVEREIGN</span>
+          </div>
+          <h2 class="font-serifImperial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] silver-chrome-text mt-2">
+            VICTOR VON DOOM
+          </h2>
+        </div>
+
+        <!-- Interactive Mode Toggle: Tactical Metrics vs Holographic Mask Schematic -->
+        <div class="inline-flex p-1 rounded-xl border border-emeraldGlow/30 bg-fortress/95 font-monoTech text-xs">
+          <button id="btnSubjectMetrics" class="px-4 py-2.5 rounded-lg bg-emeraldDeep/80 text-emeraldGlow border border-emeraldGlow/60 tracking-[0.15em] transition cursor-pointer">
+            THREAT RADAR & METRICS
+          </button>
+          <button id="btnSubjectMask" class="px-4 py-2.5 rounded-lg text-silverMid hover:text-silverBright tracking-[0.15em] transition cursor-pointer">
+            HOLOGRAPHIC MASK SCAN
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Psychological & Strategic Dossier Card -->
+        <div class="lg:col-span-5 dossier-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-monoTech text-xs">
+              <span class="text-emeraldGlow tracking-[0.18em]">RECORD ID // VVD-0001-LAT</span>
+              <span class="px-2.5 py-0.5 rounded bg-crimsonDeep/50 border border-crimsonAlert/45 text-crimsonAlert text-[10px]">SOVEREIGN IMMUNITY</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 font-monoTech text-xs">
+              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emeraldGlow/15">
+                <div class="text-[10px] text-silverMid/70">DOMAIN</div>
+                <div class="text-silverBright font-semibold mt-0.5">Supreme Monarch</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emeraldGlow/15">
+                <div class="text-[10px] text-silverMid/70">BIRTHPLACE</div>
+                <div class="text-silverBright font-semibold mt-0.5">Haasenstadt, Latveria</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emeraldGlow/15">
+                <div class="text-[10px] text-silverMid/70">POLYMATH INDEX</div>
+                <div class="text-emeraldGlow font-semibold mt-0.5">Class-12 Super-Genius</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emeraldGlow/15">
+                <div class="text-[10px] text-silverMid/70">MYSTIC RANK</div>
+                <div class="text-emeraldGlow font-semibold mt-0.5">Master of Mystic Arts</div>
+              </div>
+            </div>
+
+            <p class="font-sansClean text-sm text-silverBright/85 leading-relaxed pt-2">
+              Absolute ruler of Latveria and unparalleled fusion of nuclear engineering and dark sorcery. Subject exhibits unbreakable willpower—having resisted direct psychic intrusion from Emma Frost, Purple Man, and cosmic entities alike.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-crimsonAlert/35 bg-crimsonDeep/20 space-y-1.5">
+            <div class="flex items-center gap-2 font-monoTech text-[11px] text-crimsonAlert tracking-[0.16em]">
+              <span class="w-2 h-2 rounded-full bg-crimsonAlert crimson-pulse"></span>
+              <span>COUNTER-INTELLIGENCE PROTOCOL</span>
+            </div>
+            <p class="font-monoTech text-xs text-silverBright/90 leading-relaxed">
+              "Visual confirmation is insufficient. Verify arcane aura signature (>9.0 Tera-Runes) to rule out autonomous Doombot decoys."
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Panel (Threat Radar Bars OR Holographic Mask Blueprint) -->
+        <div class="lg:col-span-7 dossier-card rounded-2xl p-6 sm:p-8 scanlines flex flex-col justify-between space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emeraldGlow/20 pb-4">
+            <div>
+              <span id="subjectPanelEyebrow" class="font-monoTech text-[11px] tracking-[0.22em] text-emeraldGlow uppercase">CAPABILITY ASSESSMENT // STRATEGIC MATRIX</span>
+              <h3 id="subjectPanelTitle" class="font-serifImperial text-2xl font-bold text-silverBright mt-1">OMNI-DISCIPLINARY THREAT PROFILE</h3>
+            </div>
+            <div class="font-monoTech text-right">
+              <div class="text-[10px] text-silverMid">COMPOSITE RATING</div>
+              <div id="subjectPanelScore" class="text-lg font-bold text-emeraldGlow">99.97 / 100</div>
+            </div>
+          </div>
+
+          <div id="subjectDynamicBody">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="pt-2 border-t border-emeraldGlow/20 flex items-center justify-between font-monoTech text-[11px] text-silverMid">
+            <span>PSYCHIC SHIELDING: <span class="text-emeraldGlow">IMPENETRABLE</span></span>
+            <span>WILLPOWER RESONANCE: <span class="text-emeraldGlow">ABSOLUTE</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: LATVERIA (FORTRESS SURVEILLANCE & SECTOR SCANNER)       -->
+    <!-- =================================================================== -->
+    <section id="latveria" class="dossier-reveal scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emeraldGlow/20 pb-5">
+        <div>
+          <div class="flex items-center gap-2.5 font-monoTech text-xs tracking-[0.24em] text-emeraldGlow">
+            <span>02 // GEOPOLITICAL SURVEILLANCE</span>
+            <span class="text-silverMid/40">•</span>
+            <span class="text-silverMid">COORDINATES: 45.8150° N, 21.2272° E</span>
+          </div>
+          <h2 class="font-serifImperial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] silver-chrome-text mt-2">
+            CASTLE DOOM // LATVERIA
+          </h2>
+        </div>
+
+        <button id="scanLatveriaBtn" class="px-5 py-2.5 rounded-xl border border-emeraldGlow/50 bg-emeraldDeep/40 hover:bg-emeraldDeep/70 text-emeraldGlow font-monoTech text-xs tracking-[0.18em] transition cursor-pointer">
+          [ EXECUTE SECTOR SWEEP ]
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Fortress Architectural Radar -->
+        <div class="lg:col-span-8 dossier-card rounded-2xl p-6 sm:p-8 relative flex flex-col justify-between scanlines">
+          <div class="flex items-center justify-between font-monoTech text-xs z-10">
+            <span class="text-emeraldGlow tracking-[0.18em]">ORBITAL ENERGY SHIELD // DOME TELEMETRY</span>
+            <span id="sweepStatusText" class="text-silverMid">STATUS: NOMINAL (100% INTEGRITY)</span>
+          </div>
+
+          <div class="my-4 relative flex items-center justify-center">
+            <svg viewBox="0 0 780 290" class="w-full h-auto max-h-[280px]">
+              <defs>
+                <radialGradient id="shieldDomeGrad" cx="50%" cy="60%" r="55%">
+                  <stop offset="0%" stop-color="#00ff88" stop-opacity="0.22" />
+                  <stop offset="70%" stop-color="#0b3b24" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#050706" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Tactical Grid -->
+              <g stroke="#00ff88" stroke-opacity="0.12" stroke-width="1">
+                <line x1="0" y1="72" x2="780" y2="72" />
+                <line x1="0" y1="145" x2="780" y2="145" />
+                <line x1="0" y1="218" x2="780" y2="218" />
+                <line x1="195" y1="0" x2="195" y2="290" />
+                <line x1="390" y1="0" x2="390" y2="290" />
+                <line x1="585" y1="0" x2="585" y2="290" />
+              </g>
+
+              <!-- Orbital Energy Shield Hemisphere -->
+              <path d="M 90 255 A 300 220 0 0 1 690 255" fill="url(#shieldDomeGrad)" stroke="#00ff88" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4" />
+              <path d="M 150 255 A 240 175 0 0 1 630 255" fill="none" stroke="#00ff88" stroke-opacity="0.25" stroke-width="1" />
+
+              <!-- Neo-Gothic Castle Doom Citadel Wireframe -->
+              <path d="M 130 255 L 185 222 L 235 232 L 270 170 L 292 182 L 322 115 L 345 145 L 375 68 L 390 36 L 405 68 L 435 145 L 458 115 L 488 182 L 510 170 L 545 232 L 595 222 L 650 255 Z"
+                fill="rgba(11, 59, 36, 0.42)" stroke="#00ff88" stroke-width="1.6" />
+
+              <!-- Interactive Sector Hotspots -->
+              <g class="cursor-pointer sector-node" data-sector="sanctum">
+                <circle cx="390" cy="84" r="7" fill="#00ff88" />
+                <circle cx="390" cy="84" r="16" fill="none" stroke="#00ff88" stroke-opacity="0.75" />
+                <text x="410" y="88" fill="#dce5e4" font-family="JetBrains Mono" font-size="11">01. ASTRAL SANCTUM</text>
+              </g>
+
+              <g class="cursor-pointer sector-node" data-sector="chrono">
+                <circle cx="322" cy="158" r="6" fill="#0fa968" />
+                <circle cx="322" cy="158" r="14" fill="none" stroke="#0fa968" stroke-opacity="0.75" />
+                <text x="148" y="162" fill="#dce5e4" font-family="JetBrains Mono" font-size="11">02. CHRONO VAULT</text>
+              </g>
+
+              <g class="cursor-pointer sector-node" data-sector="garrison">
+                <circle cx="485" cy="190" r="6" fill="#ff2a4b" />
+                <circle cx="485" cy="190" r="14" fill="none" stroke="#ff2a4b" stroke-opacity="0.85" />
+                <text x="505" y="194" fill="#ff2a4b" font-family="JetBrains Mono" font-size="11">03. DOOMBOT GRID</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="sectorReadout" class="p-4 rounded-xl bg-obsidian/85 border border-emeraldGlow/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-monoTech text-xs">
+            <div>
+              <span class="text-emeraldGlow font-semibold">[01. ASTRAL SANCTUM]</span>
+              <span class="text-silverMid ml-2">High Spire Occult Observatory & Darkhold Transcription Chamber.</span>
+            </div>
+            <span class="text-emeraldGlow">WARD INTEGRITY: 100%</span>
+          </div>
+        </div>
+
+        <!-- Right Fortress Defense Telemetry -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="dossier-card rounded-2xl p-6 space-y-4">
+            <div class="font-monoTech text-xs tracking-[0.2em] text-emeraldGlow">DEFENSE GRID TELEMETRY</div>
+            <div class="space-y-3 font-monoTech text-xs">
+              <div class="flex justify-between py-2 border-b border-emeraldGlow/15">
+                <span class="text-silverMid">ORBITAL SHIELD</span>
+                <span class="text-emeraldGlow">9.6 GIGAWATTS</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-emeraldGlow/15">
+                <span class="text-silverMid">ACTIVE DOOMBOTS</span>
+                <span class="text-silverBright">18,200 UNITS</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-emeraldGlow/15">
+                <span class="text-silverMid">SOVEREIGNTY INDEX</span>
+                <span class="text-emeraldGlow">ABSOLUTE</span>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-silverMid">AIRSPACE PROTOCOL</span>
+                <span class="text-crimsonAlert">LETHAL INTERCEPT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between font-monoTech text-xs">
+              <span class="text-crimsonAlert tracking-[0.18em]">● PERIMETER INTERCEPTS</span>
+              <span class="text-silverMid">REAL-TIME</span>
+            </div>
+            <div id="interceptLogList" class="space-y-2 font-monoTech text-[11px] text-silverMid">
+              <div class="p-2.5 rounded bg-obsidian/80 border border-emeraldGlow/15">
+                <span class="text-emeraldGlow">[06:41 UTC]</span> Helicarrier radar signature scrambled at Carpathian border.
+              </div>
+              <div class="p-2.5 rounded bg-obsidian/80 border border-emeraldGlow/15">
+                <span class="text-emeraldGlow">[05:18 UTC]</span> Astral ward neutralized unauthorized astral projection probe.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: THE ARSENAL (INTERACTIVE SCHEMATIC SPEC TABS)           -->
+    <!-- =================================================================== -->
+    <section id="arsenal" class="dossier-reveal scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emeraldGlow/20 pb-5">
+        <div>
+          <div class="font-monoTech text-xs tracking-[0.24em] text-emeraldGlow">03 // TECHNO-SORCERY SCHEMATICS</div>
+          <h2 class="font-serifImperial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] silver-chrome-text mt-2">
+            THE SOVEREIGN ARSENAL
+          </h2>
+        </div>
+        <div class="font-monoTech text-xs text-silverMid">SELECT ARTIFACT FOR BLUEPRINT INSPECTION</div>
+      </div>
+
+      <!-- Clickable Spec Selector Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="arsenalTabGrid">
+        <button data-arsenal="armor" class="arsenal-tab dossier-card rounded-2xl p-5 text-left border-emeraldGlow/70 bg-emeraldDeep/20 cursor-pointer space-y-2">
+          <div class="flex justify-between font-monoTech text-[11px]">
+            <span class="text-emeraldGlow">01 // EXOSUIT</span>
+            <span class="text-silverMid">MK-IV</span>
+          </div>
+          <div class="font-serifImperial text-lg font-bold text-silverBright">TITANIUM-SORCERY ARMOR</div>
+        </button>
+
+        <button data-arsenal="gauntlets" class="arsenal-tab dossier-card rounded-2xl p-5 text-left cursor-pointer space-y-2">
+          <div class="flex justify-between font-monoTech text-[11px]">
+            <span class="text-emeraldGlow">02 // CONDUIT</span>
+            <span class="text-silverMid">ELDRITCH</span>
+          </div>
+          <div class="font-serifImperial text-lg font-bold text-silverBright">MYSTIC GAUNTLETS</div>
+        </button>
+
+        <button data-arsenal="timeplatform" class="arsenal-tab dossier-card rounded-2xl p-5 text-left cursor-pointer space-y-2">
+          <div class="flex justify-between font-monoTech text-[11px]">
+            <span class="text-emeraldGlow">03 // CHRONO</span>
+            <span class="text-silverMid">Ω-01</span>
+          </div>
+          <div class="font-serifImperial text-lg font-bold text-silverBright">TIME PLATFORM</div>
+        </button>
+
+        <button data-arsenal="siphon" class="arsenal-tab dossier-card rounded-2xl p-5 text-left cursor-pointer space-y-2">
+          <div class="flex justify-between font-monoTech text-[11px]">
+            <span class="text-crimsonAlert">04 // SIPHON</span>
+            <span class="text-crimsonAlert">OMEGA</span>
+          </div>
+          <div class="font-serifImperial text-lg font-bold text-silverBright">COSMIC POWER SIPHON</div>
+        </button>
+      </div>
+
+      <!-- Interactive Blueprint Detail Stage -->
+      <div id="arsenalDetailPanel" class="dossier-card rounded-2xl p-6 sm:p-10 scanlines">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: MULTIVERSE (INCURSION TRACKER & LIVE WAVEFORM CANVAS)  -->
+    <!-- =================================================================== -->
+    <section id="multiverse" class="dossier-reveal scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-emeraldGlow/20 pb-5">
+        <div>
+          <div class="font-monoTech text-xs tracking-[0.24em] text-emeraldGlow">04 // DIMENSIONAL RIFT MONITOR</div>
+          <h2 class="font-serifImperial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] silver-chrome-text mt-2">
+            MULTIVERSE & BATTLEWORLD
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 font-monoTech text-xs text-crimsonAlert tracking-[0.18em]">
+          <span class="w-2 h-2 rounded-full bg-crimsonAlert crimson-pulse"></span>
+          <span>INCURSION ALERT: HARMONIC VARIANCE DETECTED</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Live Harmonic Frequency Waveform Canvas -->
+        <div class="lg:col-span-7 dossier-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between font-monoTech text-xs">
+            <span class="text-emeraldGlow tracking-[0.18em]">DIMENSIONAL RESONANCE OSCILLOSCOPE</span>
+            <span class="text-crimsonAlert">FREQ: 88.42 THz</span>
+          </div>
+
+          <div class="relative w-full h-52 rounded-xl bg-obsidian/90 border border-emeraldGlow/25 overflow-hidden">
+            <canvas id="multiverseWaveCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 font-monoTech text-xs pt-1">
+            <div class="p-3 rounded-lg bg-obsidian/75 border border-emeraldGlow/15">
+              <div class="text-[10px] text-silverMid">ANCHOR REALITY</div>
+              <div class="text-emeraldGlow font-semibold mt-0.5">EARTH-616</div>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian/75 border border-emeraldGlow/15">
+              <div class="text-[10px] text-silverMid">SECRET WARS NEXUS</div>
+              <div class="text-silverBright font-semibold mt-0.5">EARTH-15513</div>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian/75 border border-crimsonAlert/30">
+              <div class="text-[10px] text-silverMid">COLLAPSE RISK</div>
+              <div class="text-crimsonAlert font-semibold mt-0.5">CRITICAL (91%)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiversal Variants & Battleworld Ledger -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="dossier-card rounded-2xl p-6 space-y-2 border-emeraldGlow/40">
+            <div class="flex justify-between font-monoTech text-xs">
+              <span class="text-emeraldGlow">NEXUS // GOD EMPEROR DOOM</span>
+              <span class="text-crimsonAlert">SUPREME</span>
+            </div>
+            <h3 class="font-serifImperial text-xl font-bold text-silverBright">BATTLEWORLD SOVEREIGNTY</h3>
+            <p class="font-sansClean text-xs text-silverMid leading-relaxed">
+              Channeling the stolen omnipotence of the Beyonders through Molecule Man, Doom forged Battleworld from the dying remnants of the multiverse—ruling as absolute deity for eight years.
+            </p>
+          </div>
+
+          <div class="dossier-card rounded-2xl p-6 space-y-2">
+            <div class="flex justify-between font-monoTech text-xs">
+              <span class="text-emeraldGlow">TIMELINE // EARTH-928</span>
+              <span class="text-silverMid">2099 AD</span>
+            </div>
+            <h3 class="font-serifImperial text-xl font-bold text-silverBright">DOOM 2099 ASCENDANCY</h3>
+            <p class="font-sansClean text-xs text-silverMid leading-relaxed">
+              Displaced into a dystopian corporate future, Victor Von Doom overthrew Alchemax and assumed the Presidency of the United States to enforce global order.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05: DOOMSDAY (OMEGA DIRECTIVE & COUNTDOWN TERMINAL)         -->
+    <!-- =================================================================== -->
+    <section id="doomsday" class="dossier-reveal scroll-mt-24">
+      <div class="dossier-card rounded-3xl p-8 sm:p-12 border-crimsonAlert/45 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(255,42,75,0.14),transparent_58%)] pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-crimsonAlert/55 bg-crimsonDeep/35 font-monoTech text-xs tracking-[0.2em] text-crimsonAlert">
+              <span class="w-2 h-2 rounded-full bg-crimsonAlert crimson-pulse"></span>
+              <span>05 // PROTOCOL: DOOMSDAY // OMEGA DIRECTIVE</span>
+            </div>
+
+            <h2 class="font-serifOrnamental text-3xl sm:text-5xl font-black tracking-[0.06em] silver-chrome-text">
+              FINAL CONTINGENCY
+            </h2>
+
+            <!-- Live Real-Time Countdown to December 18, 2026 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/90 border border-crimsonAlert/40 shadow-[0_0_24px_rgba(255,42,75,0.16)] space-y-3 max-w-xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-monoTech text-[11px] tracking-[0.2em]">
+                <span class="text-crimsonAlert font-semibold">T-MINUS TO DOOMSDAY RELEASE</span>
+                <span class="text-emeraldGlow">DECEMBER 18, 2026</span>
+              </div>
+
+              <div id="doomsdayTimer" class="grid grid-cols-4 gap-2.5 sm:gap-3 font-monoTech text-center">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-fortress/95 border border-crimsonAlert/35">
+                  <div id="cdDays" class="text-xl sm:text-3xl font-bold text-crimsonAlert tracking-[0.08em]">00</div>
+                  <div class="text-[10px] tracking-[0.2em] text-silverMid mt-1">DAYS</div>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-fortress/95 border border-crimsonAlert/35">
+                  <div id="cdHours" class="text-xl sm:text-3xl font-bold text-crimsonAlert tracking-[0.08em]">00</div>
+                  <div class="text-[10px] tracking-[0.2em] text-silverMid mt-1">HOURS</div>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-fortress/95 border border-crimsonAlert/35">
+                  <div id="cdMinutes" class="text-xl sm:text-3xl font-bold text-crimsonAlert tracking-[0.08em]">00</div>
+                  <div class="text-[10px] tracking-[0.2em] text-silverMid mt-1">MINUTES</div>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-fortress/95 border border-emeraldGlow/40">
+                  <div id="cdSeconds" class="text-xl sm:text-3xl font-bold text-emeraldGlow tracking-[0.08em]">00</div>
+                  <div class="text-[10px] tracking-[0.2em] text-silverMid mt-1">SECONDS</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="font-sansClean text-sm sm:text-base text-silverBright/85 max-w-2xl leading-relaxed">
+              Should multiversal entropy breach the Carpathian Astral Barrier, Omega Directive Zero initiates total reality restructuring under Sovereign Authority.
+            </p>
+
+            <!-- Decrypted Decree Reveal Box -->
+            <div id="doomsdayDecryptedBox" class="hidden p-5 rounded-xl border border-emeraldGlow/70 bg-obsidian/95 font-monoTech text-xs sm:text-sm text-emeraldGlow space-y-2 shadow-[0_0_35px_rgba(0,255,136,0.22)]">
+              <div class="text-[11px] tracking-[0.22em] text-silverMid">// OMEGA SEAL SHATTERED — SOVEREIGN DECREE UNLOCKED</div>
+              <p class="font-serifImperial text-lg sm:text-xl tracking-[0.14em] text-silverBright">
+                "GODS AND HEROES FALTER BEFORE THE ABYSS. ONLY THE WILL OF DOOM ENDURES TO REFORGE CREATION."
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center gap-4">
+            <button id="decryptDoomsdayBtn" class="w-full sm:w-auto px-7 py-4 rounded-xl border border-crimsonAlert/80 bg-crimsonDeep/35 hover:bg-crimsonDeep/60 hover:border-crimsonAlert text-silverBright font-monoTech text-xs tracking-[0.22em] uppercase transition shadow-[0_0_28px_rgba(255,42,75,0.28)] cursor-pointer">
+              DECRYPT OMEGA DIRECTIVE
+            </button>
+            <span class="font-monoTech text-[11px] text-silverMid/75">CIPHER: ELDER-FUTHARK 8192-BIT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 border-t border-emeraldGlow/20 bg-obsidian/95 py-8 px-6 sm:px-10">
+    <div class="max-w-[1540px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-monoTech text-xs text-silverMid/75">
+      <div>CASTLE DOOM INTELLIGENCE VAULT // LATVERIAN MINISTRY OF SCIENCE & SORCERY</div>
+      <div class="text-emeraldGlow">ALL HAIL VICTOR VON DOOM</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 60FPS ARCANE SPELL CANVAS, SHOCKWAVE BURSTS & MODULES     -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      // -------------------------------------------------------------------
+      // 1. MOUSE-TRACKING RADIAL SPOTLIGHT ON DOSSIER CARDS
+      // -------------------------------------------------------------------
+      document.querySelectorAll('.dossier-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 2. FULL-SCREEN ARCANE SHOCKWAVE BURST ENGINE
+      // -------------------------------------------------------------------
+      const burstCanvas = document.getElementById('burstCanvas');
+      const bCtx = burstCanvas.getContext('2d');
+      let shockwaves = [];
+
+      function resizeBurstCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        burstCanvas.width = window.innerWidth * dpr;
+        burstCanvas.height = window.innerHeight * dpr;
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeBurstCanvas);
+      resizeBurstCanvas();
+
+      const burstRunes = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ'];
+
+      function triggerArcaneBurst(x, y) {
+        shockwaves.push({
+          x,
+          y,
+          radius: 14,
+          maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.9,
+          alpha: 1,
+          rotation: Math.random() * Math.PI * 2,
+          sparks: Array.from({ length: 44 }, (_, i) => {
+            const angle = (i / 44) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+            const speed = 3.5 + Math.random() * 8.5;
+            return {
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              size: 1.5 + Math.random() * 2.8,
+              alpha: 1
+            };
+          })
+        });
+      }
+
+      function renderBurstLoop() {
+        bCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += (sw.maxRadius - sw.radius) * 0.068 + 6;
+          sw.alpha *= 0.945;
+          sw.rotation += 0.024;
+
+          bCtx.save();
+          bCtx.translate(sw.x, sw.y);
+          bCtx.rotate(sw.rotation);
+
+          // Outer bright emerald shockwave ring
+          bCtx.beginPath();
+          bCtx.arc(0, 0, sw.radius, 0, Math.PI * 2);
+          bCtx.strokeStyle = `rgba(0, 255, 136, ${sw.alpha * 0.9})`;
+          bCtx.lineWidth = 3.2;
+          bCtx.shadowColor = '#00ff88';
+          bCtx.shadowBlur = 24;
+          bCtx.stroke();
+
+          // Inner white-emerald harmonic ring
+          bCtx.beginPath();
+          bCtx.arc(0, 0, sw.radius * 0.78, 0, Math.PI * 2);
+          bCtx.strokeStyle = `rgba(167, 243, 208, ${sw.alpha * 0.65})`;
+          bCtx.lineWidth = 1.4;
+          bCtx.setLineDash([12, 8]);
+          bCtx.stroke();
+          bCtx.setLineDash([]);
+
+          // Expanding rune ring
+          bCtx.font = '600 16px "JetBrains Mono", monospace';
+          bCtx.textAlign = 'center';
+          bCtx.textBaseline = 'middle';
+          bCtx.fillStyle = `rgba(0, 255, 136, ${sw.alpha * 0.92})`;
+          for (let r = 0; r < 16; r++) {
+            const a = (r / 16) * Math.PI * 2;
+            bCtx.save();
+            bCtx.rotate(a);
+            bCtx.fillText(burstRunes[r % burstRunes.length], 0, -sw.radius * 0.89);
+            bCtx.restore();
+          }
+          bCtx.restore();
+
+          // Flying emerald sparks
+          sw.sparks.forEach(sp => {
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vx *= 0.965;
+            sp.vy *= 0.965;
+            sp.alpha *= 0.94;
+            bCtx.beginPath();
+            bCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+            bCtx.fillStyle = `rgba(167, 243, 208, ${sp.alpha})`;
+            bCtx.fill();
+          });
+
+          if (sw.alpha < 0.015) {
+            shockwaves.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(renderBurstLoop);
+      }
+      renderBurstLoop();
+
+      // -------------------------------------------------------------------
+      // 3. HERO 7-RING ARCANE MANDALA & GAUNTLET VORTEX ENGINE
+      // -------------------------------------------------------------------
+      const heroSection = document.getElementById('hero');
+      const heroCanvas = document.getElementById('arcaneHeroCanvas');
+      const hCtx = heroCanvas.getContext('2d');
+      const monarchWrap = document.getElementById('monarchParallaxWrap');
+      const heroArcaneReadout = document.getElementById('heroArcaneReadout');
+
+      let heroW = 0;
+      let heroH = 0;
+      let pointer = { x: -9999, y: -9999, normX: 0, normY: 0, active: false };
+      let surgeBoost = 0;
+      let spinReverseTimer = 0;
+      let trailingSparks = [];
+
+      function resizeHeroCanvas() {
+        const rect = heroSection.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroW = rect.width;
+        heroH = rect.height;
+        heroCanvas.width = heroW * dpr;
+        heroCanvas.height = heroH * dpr;
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeHeroCanvas);
+      resizeHeroCanvas();
+
+      // Ambient floating arcane particles across the fortress stage
+      const ambientParticles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * 1600,
+        y: Math.random() * 1000,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.25 - Math.random() * 0.65,
+        size: 1 + Math.random() * 2.4,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function getSpellCenters() {
+        const isDesktop = heroW >= 1024;
+        const cx = isDesktop ? heroW * 0.715 : heroW * 0.5;
+        const cy = isDesktop ? heroH * 0.46 : heroH * 0.68;
+        const baseRadius = isDesktop
+          ? Math.min(heroW * 0.255, heroH * 0.41, 355)
+          : Math.min(heroW * 0.42, 240);
+
+        // Anchor gauntlet vortex dynamically to the raised left gauntlet in the SVG
+        let gx = cx + baseRadius * 0.48;
+        let gy = cy + baseRadius * 0.08;
+        const svgEl = document.getElementById('doomMonarchSvg');
+        if (svgEl) {
+          const sRect = svgEl.getBoundingClientRect();
+          const hRect = heroSection.getBoundingClientRect();
+          if (sRect.width > 0) {
+            gx = sRect.left - hRect.left + sRect.width * (489 / 620);
+            gy = sRect.top - hRect.top + sRect.height * (375 / 740);
+          }
+        }
+        return { cx, cy, baseRadius, gx, gy };
+      }
+
+      function triggerHeroSpellSurge(clientX, clientY) {
+        const { cx, cy } = getSpellCenters();
+        const rect = heroSection.getBoundingClientRect();
+        const burstX = typeof clientX === 'number' ? clientX : rect.left + cx;
+        const burstY = typeof clientY === 'number' ? clientY : rect.top + cy;
+        triggerArcaneBurst(burstX, burstY);
+        surgeBoost = 1.0;
+        spinReverseTimer = 75;
+      }
+
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.normX = (pointer.x / heroW - 0.5) * 2;
+        pointer.normY = (pointer.y / heroH - 0.5) * 2;
+        pointer.active = true;
+
+        if (monarchWrap) {
+          monarchWrap.style.transform = `translate3d(${pointer.normX * -10}px, ${pointer.normY * -7}px, 0)`;
+        }
+
+        // Spawn trailing emerald sparks along cursor path
+        for (let k = 0; k < 2; k++) {
+          trailingSparks.push({
+            x: pointer.x + (Math.random() - 0.5) * 14,
+            y: pointer.y + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: -0.6 - Math.random() * 1.4,
+            size: 1.2 + Math.random() * 2,
+            alpha: 0.95
+          });
+        }
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        pointer.active = false;
+        if (monarchWrap) {
+          monarchWrap.style.transform = 'translate3d(0, 0, 0)';
+        }
+      });
+
+      heroSection.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        triggerHeroSpellSurge(e.clientX, e.clientY);
+      });
+
+      document.getElementById('castSpellBtn').addEventListener('click', (e) => {
+        triggerHeroSpellSurge();
+      });
+
+      document.getElementById('spellMatrixHudBtn').addEventListener('click', () => {
+        triggerHeroSpellSurge();
+      });
+
+      document.getElementById('enterDossierBtn').addEventListener('click', () => {
+        triggerHeroSpellSurge();
+        setTimeout(() => {
+          document.getElementById('subject').scrollIntoView({ behavior: 'smooth' });
+        }, 280);
+      });
+
+      function drawPolygonRing(ctx, radius, sides, rotation, strokeStyle, lineWidth) {
+        ctx.save();
+        ctx.rotate(rotation);
+        ctx.beginPath();
+        for (let i = 0; i <= sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          const px = Math.cos(a) * radius;
+          const py = Math.sin(a) * radius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+
+        // Glowing vertices
+        ctx.fillStyle = '#a7f3d0';
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * radius, Math.sin(a) * radius, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      let t = 0;
+      function animateArcaneHero() {
+        const dir = spinReverseTimer > 0 ? -1.8 : 1;
+        if (spinReverseTimer > 0) spinReverseTimer--;
+        surgeBoost *= 0.955;
+
+        t += 0.012 * dir * (1 + surgeBoost * 1.4);
+
+        hCtx.clearRect(0, 0, heroW, heroH);
+
+        const { cx: rawCx, cy: rawCy, baseRadius, gx, gy } = getSpellCenters();
+        const parallaxX = pointer.active ? pointer.normX * 14 : 0;
+        const parallaxY = pointer.active ? pointer.normY * 10 : 0;
+        const cx = rawCx + parallaxX;
+        const cy = rawCy + parallaxY;
+
+        // 1. AMBIENT FLOATING EMERALD PARTICLES
+        ambientParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy - surgeBoost * 1.2;
+          p.phase += 0.04;
+          if (p.y < -10) { p.y = heroH + 10; p.x = Math.random() * heroW; }
+          if (p.x < -10) p.x = heroW + 10;
+          if (p.x > heroW + 10) p.x = -10;
+
+          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(p.phase));
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          hCtx.fillStyle = `rgba(0, 255, 136, ${twinkle * 0.72})`;
+          hCtx.fill();
+        });
+
+        // 2. LUMINOUS VOLUMETRIC BACKLIGHT AURA BEHIND DOOM
+        const auraGrad = hCtx.createRadialGradient(cx, cy, baseRadius * 0.05, cx, cy, baseRadius * 1.38);
+        auraGrad.addColorStop(0, `rgba(167, 243, 208, ${0.26 + surgeBoost * 0.22})`);
+        auraGrad.addColorStop(0.32, `rgba(0, 255, 136, ${0.22 + surgeBoost * 0.2})`);
+        auraGrad.addColorStop(0.68, 'rgba(16, 185, 129, 0.08)');
+        auraGrad.addColorStop(1, 'rgba(5, 7, 6, 0)');
+        hCtx.fillStyle = auraGrad;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, baseRadius * 1.38, 0, Math.PI * 2);
+        hCtx.fill();
+
+        // 3. GIANT 7-RING CONCENTRIC SPELL MANDALA DIRECTLY BEHIND DOOM
+        hCtx.save();
+        hCtx.translate(cx, cy);
+        hCtx.shadowColor = '#00ff88';
+        hCtx.shadowBlur = 18 + surgeBoost * 22;
+
+        // RING 1: Outer Celestial Degree Ring with 72 Tick Marks & Cardinal Nodes
+        const r1 = baseRadius * 1.04;
+        hCtx.save();
+        hCtx.rotate(t * 0.22);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r1, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(0, 255, 136, 0.68)';
+        hCtx.lineWidth = 2;
+        hCtx.stroke();
+
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r1 * 0.965, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(167, 243, 208, 0.35)';
+        hCtx.lineWidth = 1;
+        hCtx.stroke();
+
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const isMajor = i % 6 === 0;
+          const innerTick = isMajor ? r1 * 0.91 : r1 * 0.945;
+          hCtx.beginPath();
+          hCtx.moveTo(Math.cos(a) * innerTick, Math.sin(a) * innerTick);
+          hCtx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          hCtx.strokeStyle = isMajor ? 'rgba(167, 243, 208, 0.9)' : 'rgba(0, 255, 136, 0.45)';
+          hCtx.lineWidth = isMajor ? 2 : 1;
+          hCtx.stroke();
+
+          if (i % 18 === 0) {
+            hCtx.beginPath();
+            hCtx.arc(Math.cos(a) * r1, Math.sin(a) * r1, 4.5, 0, Math.PI * 2);
+            hCtx.fillStyle = '#a7f3d0';
+            hCtx.fill();
+          }
+        }
+        hCtx.restore();
+
+        // RING 2: 24 Elder Futhark & Latverian Runes (Sequential Wave + Cursor Proximity Flare)
+        const r2 = baseRadius * 0.87;
+        const runeRot = -t * 0.34;
+        hCtx.save();
+        hCtx.rotate(runeRot);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r2 * 1.055, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(0, 255, 136, 0.42)';
+        hCtx.lineWidth = 1.2;
+        hCtx.stroke();
+
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r2 * 0.945, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(0, 255, 136, 0.42)';
+        hCtx.lineWidth = 1.2;
+        hCtx.stroke();
+
+        const waveIndex = ((t * 6) % 24 + 24) % 24;
+        hCtx.font = `700 ${Math.max(13, Math.round(baseRadius * 0.062))}px "JetBrains Mono", monospace`;
+        hCtx.textAlign = 'center';
+        hCtx.textBaseline = 'middle';
+
+        for (let i = 0; i < 24; i++) {
+          const localAngle = (i / 24) * Math.PI * 2;
+          const worldAngle = localAngle + runeRot;
+          const rx = cx + Math.cos(worldAngle) * r2;
+          const ry = cy + Math.sin(worldAngle) * r2;
+
+          const distToMouse = pointer.active ? Math.hypot(pointer.x - rx, pointer.y - ry) : 9999;
+          const hoverBoost = distToMouse < 95 ? (1 - distToMouse / 95) : 0;
+
+          const diffWave = Math.min(Math.abs(i - waveIndex), 24 - Math.abs(i - waveIndex));
+          const waveGlow = diffWave < 2.5 ? (1 - diffWave / 2.5) : 0;
+          const intensity = Math.min(1, 0.38 + waveGlow * 0.62 + hoverBoost * 0.9 + surgeBoost * 0.5);
+
+          if (hoverBoost > 0.15) {
+            // Radial holographic beam from hovered rune
+            hCtx.save();
+            hCtx.rotate(localAngle);
+            hCtx.beginPath();
+            hCtx.moveTo(r2 * 0.72, 0);
+            hCtx.lineTo(r2 * 1.24, 0);
+            hCtx.strokeStyle = `rgba(167, 243, 208, ${hoverBoost * 0.85})`;
+            hCtx.lineWidth = 2;
+            hCtx.stroke();
+            hCtx.restore();
+          }
+
+          hCtx.save();
+          hCtx.rotate(localAngle + Math.PI / 2);
+          hCtx.fillStyle = hoverBoost > 0.25 || waveGlow > 0.55
+            ? `rgba(220, 252, 231, ${intensity})`
+            : `rgba(0, 255, 136, ${intensity})`;
+          hCtx.fillText(burstRunes[i], 0, -r2);
+          hCtx.restore();
+        }
+        hCtx.restore();
+
+        // RING 3 & 4: Sacred Geometry Interlocking Hexagrams & Enneagram Triangles
+        const r3 = baseRadius * 0.76;
+        drawPolygonRing(hCtx, r3, 3, t * 0.45, 'rgba(0, 255, 136, 0.75)', 1.8);
+        drawPolygonRing(hCtx, r3, 3, t * 0.45 + Math.PI / 3, 'rgba(16, 185, 129, 0.65)', 1.6);
+        drawPolygonRing(hCtx, r3 * 0.92, 6, -t * 0.38, 'rgba(167, 243, 208, 0.45)', 1.2);
+
+        // RING 5: Technomancy Circuit Ring with Etched Traces & Pulsing Nodes
+        const r5 = baseRadius * 0.61;
+        hCtx.save();
+        hCtx.rotate(t * 0.52);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r5, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(0, 255, 136, 0.75)';
+        hCtx.lineWidth = 2;
+        hCtx.setLineDash([22, 10, 5, 10]);
+        hCtx.stroke();
+        hCtx.setLineDash([]);
+
+        for (let c = 0; c < 12; c++) {
+          const ca = (c / 12) * Math.PI * 2;
+          hCtx.save();
+          hCtx.rotate(ca);
+          hCtx.beginPath();
+          hCtx.moveTo(r5 * 0.84, 0);
+          hCtx.lineTo(r5 * 0.94, 0);
+          hCtx.lineTo(r5 * 0.98, 7);
+          hCtx.strokeStyle = 'rgba(167, 243, 208, 0.65)';
+          hCtx.lineWidth = 1.3;
+          hCtx.stroke();
+
+          hCtx.beginPath();
+          hCtx.arc(r5, 0, 3.2, 0, Math.PI * 2);
+          hCtx.fillStyle = c % 2 === 0 ? '#00ff88' : '#a7f3d0';
+          hCtx.fill();
+          hCtx.restore();
+        }
+        hCtx.restore();
+
+        // RING 6: Inner Counter-Rotating Sovereign Sigil Ring (12 Glyphs)
+        const r6 = baseRadius * 0.46;
+        hCtx.save();
+        hCtx.rotate(-t * 0.75);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, r6, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(167, 243, 208, 0.72)';
+        hCtx.lineWidth = 1.6;
+        hCtx.stroke();
+
+        hCtx.font = `600 ${Math.max(10, Math.round(baseRadius * 0.045))}px "JetBrains Mono", monospace`;
+        for (let s = 0; s < 12; s++) {
+          const sa = (s / 12) * Math.PI * 2;
+          hCtx.save();
+          hCtx.rotate(sa + Math.PI / 2);
+          hCtx.fillStyle = 'rgba(167, 243, 208, 0.88)';
+          hCtx.fillText(burstRunes[(s * 2) % burstRunes.length], 0, -r6 * 0.91);
+          hCtx.restore();
+        }
+        hCtx.restore();
+
+        // RING 7: Core Crown Halo Directly Behind Doom's Masked Head
+        const crownY = -baseRadius * 0.36;
+        const crownR = baseRadius * 0.25;
+        hCtx.save();
+        hCtx.translate(0, crownY);
+        hCtx.rotate(t * 1.1);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, crownR, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(167, 243, 208, 0.85)';
+        hCtx.lineWidth = 2.2;
+        hCtx.setLineDash([8, 5]);
+        hCtx.stroke();
+        hCtx.setLineDash([]);
+
+        drawPolygonRing(hCtx, crownR * 0.82, 4, -t * 1.6, 'rgba(0, 255, 136, 0.85)', 1.4);
+        hCtx.restore();
+
+        hCtx.restore(); // End main mandala transform
+
+        // 4. INTERACTIVE GAUNTLET SPELL VORTEX, PLASMA RIBBONS & LIGHTNING TENDRILS
+        const gDist = pointer.active ? Math.hypot(pointer.x - gx, pointer.y - gy) : 9999;
+        const gHover = gDist < 150 ? (1 - gDist / 150) : 0;
+        const vortexR = (38 + surgeBoost * 24 + gHover * 18);
+
+        hCtx.save();
+        hCtx.translate(gx, gy);
+        hCtx.shadowColor = '#00ff88';
+        hCtx.shadowBlur = 22;
+
+        // Hyper-fast rotating gauntlet spell disc
+        hCtx.save();
+        hCtx.rotate(t * 2.8);
+        hCtx.beginPath();
+        hCtx.arc(0, 0, vortexR, 0, Math.PI * 2);
+        hCtx.strokeStyle = 'rgba(167, 243, 208, 0.92)';
+        hCtx.lineWidth = 2;
+        hCtx.setLineDash([6, 4]);
+        hCtx.stroke();
+        hCtx.setLineDash([]);
+        drawPolygonRing(hCtx, vortexR * 0.72, 3, -t * 3.8, 'rgba(0, 255, 136, 0.9)', 1.4);
+        hCtx.restore();
+
+        // Swirling green energy ribbons around Doom's hand
+        for (let rib = 0; rib < 3; rib++) {
+          hCtx.beginPath();
+          const phaseOffset = (rib * Math.PI * 2) / 3 + t * 2.4;
+          for (let step = 0; step <= 28; step++) {
+            const frac = step / 28;
+            const ang = phaseOffset + frac * Math.PI * 2.6;
+            const rad = (10 + frac * (vortexR * 1.25));
+            const rx = Math.cos(ang) * rad;
+            const ry = Math.sin(ang) * rad * 0.78 - frac * 22;
+            if (step === 0) hCtx.moveTo(rx, ry);
+            else hCtx.lineTo(rx, ry);
+          }
+          hCtx.strokeStyle = rib === 0 ? 'rgba(220, 252, 231, 0.85)' : 'rgba(0, 255, 136, 0.68)';
+          hCtx.lineWidth = 2 - rib * 0.35;
+          hCtx.stroke();
+        }
+
+        // Procedural Eldritch lightning tendrils snapping off the gauntlet
+        if (Math.random() < 0.55 + surgeBoost * 0.4 + gHover * 0.4) {
+          const boltAngle = Math.random() * Math.PI * 2;
+          const boltLen = vortexR * (1.15 + Math.random() * 0.75);
+          hCtx.beginPath();
+          hCtx.moveTo(0, 0);
+          let bx = 0;
+          let by = 0;
+          for (let seg = 1; seg <= 5; seg++) {
+            const f = seg / 5;
+            bx = Math.cos(boltAngle) * boltLen * f + (Math.random() - 0.5) * 14;
+            by = Math.sin(boltAngle) * boltLen * f + (Math.random() - 0.5) * 14;
+            hCtx.lineTo(bx, by);
+          }
+          hCtx.strokeStyle = 'rgba(220, 252, 231, 0.9)';
+          hCtx.lineWidth = 1.5;
+          hCtx.stroke();
+        }
+
+        hCtx.restore();
+
+        // 5. CURSOR TRAILING SPARKS
+        for (let i = trailingSparks.length - 1; i >= 0; i--) {
+          const ts = trailingSparks[i];
+          ts.x += ts.vx;
+          ts.y += ts.vy;
+          ts.alpha *= 0.92;
+          hCtx.beginPath();
+          hCtx.arc(ts.x, ts.y, ts.size, 0, Math.PI * 2);
+          hCtx.fillStyle = `rgba(167, 243, 208, ${ts.alpha})`;
+          hCtx.fill();
+          if (ts.alpha < 0.03) trailingSparks.splice(i, 1);
+        }
+
+        if (heroArcaneReadout && Math.random() < 0.14) {
+          const output = (11.42 + surgeBoost * 18.6 + Math.sin(t * 2) * 0.38).toFixed(2);
+          heroArcaneReadout.textContent = `${output} TW/s`;
+        }
+
+        requestAnimationFrame(animateArcaneHero);
+      }
+      animateArcaneHero();
+
+      // -------------------------------------------------------------------
+      // 4. SECTION 01: THE SUBJECT — THREAT RADAR VS HOLOGRAPHIC MASK SCAN
+      // -------------------------------------------------------------------
+      const btnSubjectMetrics = document.getElementById('btnSubjectMetrics');
+      const btnSubjectMask = document.getElementById('btnSubjectMask');
+      const subjectDynamicBody = document.getElementById('subjectDynamicBody');
+      const subjectPanelEyebrow = document.getElementById('subjectPanelEyebrow');
+      const subjectPanelTitle = document.getElementById('subjectPanelTitle');
+      const subjectPanelScore = document.getElementById('subjectPanelScore');
+
+      const metricsMarkup = `
+        <div class="space-y-4 font-monoTech text-xs">
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-silverBright">SCIENTIFIC & ENGINEERING INTELLECT</span>
+              <span class="text-emeraldGlow">99.9% // CLASS-12</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-obsidian border border-emeraldGlow/25 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-emeraldGlow" style="width: 99.9%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-silverBright">ELDRITCH SORCERY & OCCULT MASTERY</span>
+              <span class="text-emeraldGlow">97.4% // SORCERER CANDIDATE</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-obsidian border border-emeraldGlow/25 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-emeraldGlow" style="width: 97.4%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-silverBright">TITANIUM-URU ARMOR OUTPUT</span>
+              <span class="text-emeraldGlow">96.8% // NUCLEAR-MYSTIC</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-obsidian border border-emeraldGlow/25 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-emeraldGlow" style="width: 96.8%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-silverBright">GEOPOLITICAL & TACTICAL COMMAND</span>
+              <span class="text-crimsonAlert">100.0% // ABSOLUTE</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-obsidian border border-crimsonAlert/35 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-crimsonDeep to-crimsonAlert" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const maskBlueprintMarkup = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+          <div class="sm:col-span-5 flex items-center justify-center p-4 rounded-xl bg-obsidian/90 border border-emeraldGlow/30">
+            <svg viewBox="0 0 220 260" class="w-40 h-auto">
+              <path d="M 110 18 L 172 44 L 182 128 L 164 202 L 128 236 L 110 238 L 92 236 L 56 202 L 38 128 L 48 44 Z"
+                fill="rgba(0,255,136,0.06)" stroke="#00ff88" stroke-width="1.6" />
+              <line x1="110" y1="18" x2="110" y2="238" stroke="#00ff88" stroke-dasharray="4 3" stroke-opacity="0.65" />
+              <polygon points="56,92 98,104 92,115 58,106" fill="rgba(0,255,136,0.28)" stroke="#a7f3d0" stroke-width="1.2" />
+              <polygon points="164,92 122,104 128,115 162,106" fill="rgba(0,255,136,0.28)" stroke="#a7f3d0" stroke-width="1.2" />
+              <path d="M 74 172 L 110 165 L 146 172 L 140 198 L 110 194 L 80 198 Z" fill="none" stroke="#00ff88" stroke-width="1.3" />
+              <line x1="90" y1="170" x2="90" y2="195" stroke="#00ff88" />
+              <line x1="110" y1="166" x2="110" y2="194" stroke="#00ff88" />
+              <line x1="130" y1="170" x2="130" y2="195" stroke="#00ff88" />
+            </svg>
+          </div>
+          <div class="sm:col-span-7 space-y-2.5 font-monoTech text-xs">
+            <div class="p-3 rounded-lg bg-obsidian/80 border border-emeraldGlow/20">
+              <span class="text-emeraldGlow">01. OCULAR HUD LENSES:</span>
+              <span class="text-silverMid block mt-0.5">Multi-spectrum astral, infrared, and tachyon trajectory overlay.</span>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian/80 border border-emeraldGlow/20">
+              <span class="text-emeraldGlow">02. CARBONADIUM-TITANIUM ALLOY:</span>
+              <span class="text-silverMid block mt-0.5">Forged by Tibetan monks and etched with protective counter-hexes.</span>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian/80 border border-emeraldGlow/20">
+              <span class="text-emeraldGlow">03. HERMETIC REBREATHER:</span>
+              <span class="text-silverMid block mt-0.5">4-hour self-contained atmospheric recycling for deep-space & subsea combat.</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      function setSubjectTab(mode) {
+        if (mode === 'metrics') {
+          subjectPanelEyebrow.textContent = 'CAPABILITY ASSESSMENT // STRATEGIC MATRIX';
+          subjectPanelTitle.textContent = 'OMNI-DISCIPLINARY THREAT PROFILE';
+          subjectPanelScore.textContent = '99.97 / 100';
+          subjectDynamicBody.innerHTML = metricsMarkup;
+          btnSubjectMetrics.className = 'px-4 py-2.5 rounded-lg bg-emeraldDeep/80 text-emeraldGlow border border-emeraldGlow/60 tracking-[0.15em] transition cursor-pointer';
+          btnSubjectMask.className = 'px-4 py-2.5 rounded-lg text-silverMid hover:text-silverBright tracking-[0.15em] transition cursor-pointer';
+        } else {
+          subjectPanelEyebrow.textContent = 'HOLOGRAPHIC SCHEMATIC // FACEPLATE MK-IV';
+          subjectPanelTitle.textContent = 'SOVEREIGN MASK TELEMETRY';
+          subjectPanelScore.textContent = 'SEAL: HERMETIC';
+          subjectDynamicBody.innerHTML = maskBlueprintMarkup;
+          btnSubjectMask.className = 'px-4 py-2.5 rounded-lg bg-emeraldDeep/80 text-emeraldGlow border border-emeraldGlow/60 tracking-[0.15em] transition cursor-pointer';
+          btnSubjectMetrics.className = 'px-4 py-2.5 rounded-lg text-silverMid hover:text-silverBright tracking-[0.15em] transition cursor-pointer';
+        }
+      }
+      setSubjectTab('metrics');
+      btnSubjectMetrics.addEventListener('click', () => setSubjectTab('metrics'));
+      btnSubjectMask.addEventListener('click', () => setSubjectTab('mask'));
+
+      // -------------------------------------------------------------------
+      // 5. SECTION 02: LATVERIA SECTOR SCANNER
+      // -------------------------------------------------------------------
+      const sectorData = {
+        sanctum: {
+          code: '[01. ASTRAL SANCTUM]',
+          desc: 'High Spire Occult Observatory & Darkhold Transcription Chamber.',
+          status: 'WARD INTEGRITY: 100%'
+        },
+        chrono: {
+          code: '[02. CHRONO VAULT]',
+          desc: 'Sub-level Temporal Anchor Housing the Zero-Point Time Platform.',
+          status: 'TEMPORAL LOCK: STABLE'
+        },
+        garrison: {
+          code: '[03. DOOMBOT GRID]',
+          desc: 'Automated Foundry & 18,200 Autonomous Sovereign Sentinels.',
+          status: 'ALERT LEVEL: OMEGA'
+        }
+      };
+
+      const sectorReadout = document.getElementById('sectorReadout');
+      document.querySelectorAll('.sector-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const info = sectorData[node.dataset.sector];
+          if (!info) return;
+          sectorReadout.innerHTML = `
+            <div>
+              <span class="text-emeraldGlow font-semibold">${info.code}</span>
+              <span class="text-silverMid ml-2">${info.desc}</span>
+            </div>
+            <span class="text-emeraldGlow">${info.status}</span>
+          `;
+        });
+      });
+
+      const scanLatveriaBtn = document.getElementById('scanLatveriaBtn');
+      const sweepStatusText = document.getElementById('sweepStatusText');
+      const interceptLogList = document.getElementById('interceptLogList');
+      scanLatveriaBtn.addEventListener('click', (e) => {
+        const rect = scanLatveriaBtn.getBoundingClientRect();
+        triggerArcaneBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        sweepStatusText.textContent = 'STATUS: ACTIVE ORBITAL SWEEP — ZERO BREACHES';
+        sweepStatusText.classList.add('text-emeraldGlow');
+
+        const nowStr = new Date().toISOString().slice(11, 16);
+        const entry = document.createElement('div');
+        entry.className = 'p-2.5 rounded bg-obsidian/80 border border-emeraldGlow/40';
+        entry.innerHTML = `<span class="text-emeraldGlow">[${nowStr} UTC]</span> Full-spectrum Carpathian sweep complete. Dome harmonics nominal.`;
+        interceptLogList.prepend(entry);
+      });
+
+      // -------------------------------------------------------------------
+      // 6. SECTION 03: THE ARSENAL INTERACTIVE SPEC TABS
+      // -------------------------------------------------------------------
+      const arsenalSpecs = {
+        armor: {
+          code: 'SCHEMATIC 01 // NUCLEAR-MYSTIC EXOSUIT',
+          title: 'TITANIUM-SORCERY ARMOR MK-IV',
+          summary: 'A micro-computerized titanium battle suit powered by twin miniature nuclear-arcane reactors and reinforced with dimensional force-fields capable of withstanding orbital strikes.',
+          stats: [
+            ['FORCE FIELD RATING', '480 MEGATONS'],
+            ['NEURAL RESPONSE', '0.0004 MILLISECONDS'],
+            ['OCCULT ETCHING', 'TRUE CROSS SPLINTERS']
+          ]
+        },
+        gauntlets: {
+          code: 'SCHEMATIC 02 // ELDRITCH AMPLIFIERS',
+          title: 'MYSTIC & CONCUSSIVE GAUNTLETS',
+          summary: 'Channeling raw crimson-emerald astral plasma alongside 100,000-volt molecular disruptor beams, enabling Doom to bind extradimensional entities or shatter vibranium alloys.',
+          stats: [
+            ['ARCANE THROUGHPUT', '11.42 TERAWATTS'],
+            ['PLASMA TEMPERATURE', '14,800 KELVIN'],
+            ['BINDING SIGILS', 'CRIMSON BANDS MATRIX']
+          ]
+        },
+        timeplatform: {
+          code: 'SCHEMATIC 03 // CHRONAL DISPLACEMENT ENGINE',
+          title: 'LATVERIAN TIME PLATFORM',
+          summary: 'The first functional temporal displacement machine engineered on Earth-616, permitting surgical traversal across past millennia and divergent timelines without chronal decay.',
+          stats: [
+            ['TEMPORAL ACCURACY', '±0.002 SECONDS'],
+            ['PARADOX SHIELDING', 'CLOSED-LOOP ANCHOR'],
+            ['POWER SOURCE', 'ZERO-POINT TACHYON CORE']
+          ]
+        },
+        siphon: {
+          code: 'SCHEMATIC 04 // COSMIC ENERGY HARVESTER',
+          title: 'COSMIC POWER SIPHON',
+          summary: 'An audacious quantum-arcane capacitor designed to strip cosmic energy directly from Galactus, the Silver Surfer, and the Beyonder into Doom’s personal armor matrix.',
+          stats: [
+            ['PEAK ABSORPTION', 'POWER COSMIC TIER'],
+            ['CONTAINMENT FIELD', 'HYPER-DIMENSIONAL'],
+            ['THREAT DESIGNATION', 'UNIVERSAL OMEGA']
+          ]
+        }
+      };
+
+      const arsenalDetailPanel = document.getElementById('arsenalDetailPanel');
+      function renderArsenalDetail(key) {
+        const spec = arsenalSpecs[key];
+        arsenalDetailPanel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="font-monoTech text-xs tracking-[0.2em] text-emeraldGlow">${spec.code}</div>
+              <h3 class="font-serifImperial text-2xl sm:text-3xl font-bold text-silverBright">${spec.title}</h3>
+              <p class="font-sansClean text-sm sm:text-base text-silverBright/85 leading-relaxed">${spec.summary}</p>
+            </div>
+            <div class="lg:col-span-4 space-y-2.5 font-monoTech text-xs">
+              ${spec.stats.map(([label, val]) => `
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emeraldGlow/25 flex justify-between items-center">
+                  <span class="text-silverMid">${label}</span>
+                  <span class="text-emeraldGlow font-semibold">${val}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      renderArsenalDetail('armor');
+
+      document.querySelectorAll('.arsenal-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.arsenal-tab').forEach(t => {
+            t.classList.remove('border-emeraldGlow/70', 'bg-emeraldDeep/20');
+          });
+          tab.classList.add('border-emeraldGlow/70', 'bg-emeraldDeep/20');
+          renderArsenalDetail(tab.dataset.arsenal);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 7. SECTION 04: MULTIVERSE DUAL-WAVE INCURSION OSCILLOSCOPE
+      // -------------------------------------------------------------------
+      const waveCanvas = document.getElementById('multiverseWaveCanvas');
+      if (waveCanvas) {
+        const wCtx = waveCanvas.getContext('2d');
+        let wPhase = 0;
+
+        function renderWaveLoop() {
+          const rect = waveCanvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (waveCanvas.width !== Math.floor(rect.width * dpr)) {
+            waveCanvas.width = rect.width * dpr;
+            waveCanvas.height = rect.height * dpr;
+          }
+          wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const w = rect.width;
+          const h = rect.height;
+
+          wCtx.clearRect(0, 0, w, h);
+
+          // Grid lines
+          wCtx.strokeStyle = 'rgba(0, 255, 136, 0.1)';
+          wCtx.lineWidth = 1;
+          for (let gx = 0; gx < w; gx += 40) {
+            wCtx.beginPath();
+            wCtx.moveTo(gx, 0);
+            wCtx.lineTo(gx, h);
+            wCtx.stroke();
+          }
+          wCtx.beginPath();
+          wCtx.moveTo(0, h / 2);
+          wCtx.lineTo(w, h / 2);
+          wCtx.stroke();
+
+          // Earth-616 Emerald Harmonic Wave
+          wCtx.beginPath();
+          for (let x = 0; x <= w; x += 3) {
+            const y = h / 2 + Math.sin(x * 0.025 + wPhase) * (h * 0.28) * Math.sin(x * 0.008 - wPhase * 0.5);
+            if (x === 0) wCtx.moveTo(x, y);
+            else wCtx.lineTo(x, y);
+          }
+          wCtx.strokeStyle = '#00ff88';
+          wCtx.lineWidth = 2;
+          wCtx.stroke();
+
+          // Incursion Crimson Interference Wave
+          wCtx.beginPath();
+          for (let x = 0; x <= w; x += 3) {
+            const y = h / 2 + Math.cos(x * 0.032 - wPhase * 1.35) * (h * 0.24);
+            if (x === 0) wCtx.moveTo(x, y);
+            else wCtx.lineTo(x, y);
+          }
+          wCtx.strokeStyle = 'rgba(255, 42, 75, 0.85)';
+          wCtx.lineWidth = 1.6;
+          wCtx.stroke();
+
+          wPhase += 0.045;
+          requestAnimationFrame(renderWaveLoop);
+        }
+        renderWaveLoop();
+      }
+
+      // -------------------------------------------------------------------
+      // 8. SECTION 05: DOOMSDAY COUNTDOWN TO DEC 18, 2026 & OMEGA DECRYPTION
+      // -------------------------------------------------------------------
+      const targetDoomsday = new Date('2026-12-18T00:00:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+
+      function updateDoomsdayCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDoomsday - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateDoomsdayCountdown();
+      setInterval(updateDoomsdayCountdown, 1000);
+
+      const decryptBtn = document.getElementById('decryptDoomsdayBtn');
+      const decryptedBox = document.getElementById('doomsdayDecryptedBox');
+      decryptBtn.addEventListener('click', () => {
+        const rect = decryptBtn.getBoundingClientRect();
+        triggerArcaneBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        decryptBtn.textContent = 'OMEGA CLEARANCE VERIFIED';
+        decryptBtn.classList.remove('border-crimsonAlert/80', 'bg-crimsonDeep/35');
+        decryptBtn.classList.add('border-emeraldGlow', 'bg-emeraldDeep/60', 'text-emeraldGlow');
+        decryptedBox.classList.remove('hidden');
+      });
+
+      // -------------------------------------------------------------------
+      // 9. MOBILE NAV & SCROLL REVEAL OBSERVER
+      // -------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.dossier-reveal').forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
